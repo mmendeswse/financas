@@ -121,6 +121,11 @@
   // por exemplo). Uma edição manual do valor descarta esses campos,
   // voltando a usar a estimativa.
   function impostoInvestimento(inv) {
+    // com o líquido informado pelo banco, o imposto é tudo o que separa o
+    // bruto do líquido (IR + IOF): assim bruto − imposto = líquido sempre
+    if (inv && inv.liquidoBanco != null && inv.irBanco != null) {
+      return Math.max(Number(inv.irBanco), Math.round((Number(inv.valorAtual || 0) - Number(inv.liquidoBanco)) * 100) / 100);
+    }
     if (inv && inv.irBanco != null) return Number(inv.irBanco);
     return lucroInvestimento(inv) * (aliquotaIR(inv) / 100);
   }
