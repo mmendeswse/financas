@@ -159,7 +159,16 @@
   // Nubank, que só traz o saldo): o aplicado mostrado é o próprio saldo e o
   // resultado fica em branco, em vez de o saldo inteiro parecer rendimento
   function semAplicado(inv) { return !(Number(inv.valorInvestido || 0) > 0) && Number(inv.valorAtual || 0) > 0; }
-  function aplicadoExibido(inv) { return semAplicado(inv) ? Number(inv.valorAtual || 0) : Number(inv.valorInvestido || 0); }
+  // o rendimento é estimado pelo IR que o banco informa (IR = rendimento ×
+  // alíquota; sem data de aplicação, a alíquota é a de até 180 dias)
+  function rendimentoEstimado(inv) {
+    var ir = Number(inv.irBanco || 0), aliq = aliquotaIR(inv);
+    if (!(ir > 0) || !(aliq > 0)) return 0;
+    return Math.min(Number(inv.valorAtual || 0), ir / (aliq / 100));
+  }
+  function aplicadoExibido(inv) {
+    return semAplicado(inv) ? Number(inv.valorAtual || 0) - rendimentoEstimado(inv) : Number(inv.valorInvestido || 0);
+  }
 
   function listaInvestimentosComCalculo(d) {
     return d.investimentos.map(function (inv) {
@@ -172,7 +181,8 @@
         aliquota: aliquotaEfetiva(inv),
         imposto: impostoInvestimento(inv),
         liquido: valorLiquidoInvestimento(inv),
-        resultado: sem ? null : Number(inv.valorAtual || 0) - Number(inv.valorInvestido || 0),
+        resultadoEstimado: sem,
+        resultado: sem ? rendimentoEstimado(inv) : Number(inv.valorAtual || 0) - Number(inv.valorInvestido || 0),
         rentBruta: rentabilidadeInvestimento(inv),
         rentLiquida: rentabilidadeLiquida(inv),
         rentAno: rentabilidadeAnualizada(inv, true),
@@ -190,7 +200,7 @@
       t.imposto += impostoInvestimento(inv);
     });
     t.liquido = t.bruto - t.imposto;
-    t.resultado = t.bruto - t.aplicado;   // as sem valor aplicado entram com resultado zero
+    t.resultado = t.bruto - t.aplicado;   // as sem valor aplicado entram com o rendimento estimado
     t.resultadoLiquido = t.liquido - t.aplicado;
     t.rentBruta = t.aplicado > 0 ? (t.resultado / t.aplicado) * 100 : 0;
     t.rentLiquida = t.aplicado > 0 ? (t.resultadoLiquido / t.aplicado) * 100 : 0;
