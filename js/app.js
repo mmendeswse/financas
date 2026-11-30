@@ -23,7 +23,7 @@
   // Categorias fixas usadas nos formulários (conforme especificação)
   // a cada atualização, suba este número junto com o ?v= do index.html e do sw.js:
   // é a mudança dele que faz o iPad baixar a versão nova
-  const VERSAO_APP = "3.6.607";
+  const VERSAO_APP = "3.6.608";
   // nome do programa (título, logotipo e rodapé): o nome do perfil (avatar no
   // topo › Editar avatar). Sem nome no perfil, vale o nome escolhido antes neste
   // aparelho (a antiga lista em Configurações › Senha Acesso) ou "Muller Mendes".
@@ -8243,10 +8243,10 @@
     const pts = (v) => fmtPontos(v);
     const moeda2 = (v) => fmtBR(2, 2).format(Number(v));
     const comSimbolo = (sim) => q[sim] ? { ...q[sim], simbolo: sim } : null;
-    // índice dos EUA que veio pela reserva (ETF da B3): mostra o nome do ETF e o preço em R$
+    // índice dos EUA que veio pela reserva (ETF da B3): preço em R$, marcado AO VIVO como os outros
     const caixaIndiceEUA = (nome, sim, chaveRel) => {
       const c = q[sim];
-      if (c && c.bdr) return caixa(nome, { ...c, simbolo: sim, fonte: `ETF ${c.bdr} · R$` }, null, (v) => "R$ " + moeda2(v));
+      if (c && c.bdr) return caixa(nome, { ...c, simbolo: sim, fonte: "AO VIVO" }, null, (v) => "R$ " + moeda2(v));
       return caixa(nome, comSimbolo(sim), ativoRelatorio(chaveRel), pts);
     };
     const board = `<div class="term-board">
