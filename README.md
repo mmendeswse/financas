@@ -14,7 +14,7 @@ Sem servidor e sem cadastro. Os dados ficam no seu aparelho.
 ![JavaScript puro](https://img.shields.io/badge/JavaScript-puro-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![offline](https://img.shields.io/badge/funciona-offline-a78bfa?style=flat-square)
 
-[**Abrir o app**](https://mmendeswse.github.io/financas/) ·
+[**Abrir o app**](https://mmendeswse.github.io/minhas-financas/) ·
 [Instalar no iPad](INSTALAR-NO-IPAD.md) ·
 [Instalar no computador](INSTALAR-NO-COMPUTADOR.md)
 
@@ -100,7 +100,7 @@ Sem servidor e sem cadastro. Os dados ficam no seu aparelho.
 
 | Onde | Como |
 |---|---|
-| 🌐 **Navegador** | Abra **https://mmendeswse.github.io/financas/** |
+| 🌐 **Navegador** | Abra **https://mmendeswse.github.io/minhas-financas/** |
 | 📱 **iPad / iPhone** | No Safari: Compartilhar → *Adicionar à Tela de Início* ([passo a passo](INSTALAR-NO-IPAD.md)) |
 | 💻 **Windows** | Programa em Electron na pasta `desktop/` ([passo a passo](INSTALAR-NO-COMPUTADOR.md)) |
 | 📂 **Local** | Abra o `index.html` no navegador; não precisa instalar nada |
