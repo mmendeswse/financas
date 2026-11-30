@@ -1,122 +1,167 @@
+<div align="center">
+
+<img src="favicon.svg" width="72" alt="Muller Mendes">
+
 # Muller Mendes
 
-Sistema de gerenciamento de finanças pessoais — 100% local, sem servidor,
-sem cadastro e sem mensalidade. Feito com HTML5, CSS3 e JavaScript puro
-(mais Chart.js e PDF.js, incluídos no projeto para funcionar offline).
+**Finanças pessoais num só lugar: contas, cartões, investimentos, ações e metas.**
+
+Sem servidor e sem cadastro. Os dados ficam no seu aparelho.
+
+![versão](https://img.shields.io/badge/versão-3.6.608-22d3ee?style=flat-square)
+![PWA](https://img.shields.io/badge/PWA-iPad%20%C2%B7%20iPhone%20%C2%B7%20web-34d399?style=flat-square)
+![Windows](https://img.shields.io/badge/Windows-Electron-60a5fa?style=flat-square)
+![JavaScript puro](https://img.shields.io/badge/JavaScript-puro-f7df1e?style=flat-square&logo=javascript&logoColor=black)
+![offline](https://img.shields.io/badge/funciona-offline-a78bfa?style=flat-square)
+
+[**Abrir o app**](https://mmendeswse.github.io/minhas-financas/) ·
+[Instalar no iPad](INSTALAR-NO-IPAD.md) ·
+[Instalar no computador](INSTALAR-NO-COMPUTADOR.md)
+
+<img src="assets/images/readme/dashboard.jpg" alt="Dashboard do Muller Mendes" width="900">
+
+<sub>Capturas feitas com os dados de demonstração.</sub>
+
+</div>
+
+---
+
+## Sumário
+
+- [Destaques](#destaques)
+- [Telas](#telas)
+- [Funcionalidades](#funcionalidades)
+- [Como usar](#como-usar)
+- [Seus dados e privacidade](#seus-dados-e-privacidade)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Desenvolvimento](#desenvolvimento)
+
+## Destaques
+
+| | |
+|---|---|
+| 📊 **Dashboard completo** | Patrimônio, saldo bancário, bolsa, receitas e despesas do mês, com gráficos interativos |
+| 🧾 **Importa o extrato do Nubank** | Lê o PDF do extrato de custódia: caixinhas, CDB, Tesouro e ações, mantendo só o que está no extrato |
+| 📈 **Bolsa ao vivo** | Ibovespa, S&P 500, NASDAQ, dólar, ouro, criptos, gráficos de velas e notícias do mercado |
+| ☁️ **Backup no Google Drive** | Salva e importa o backup numa pasta escolhida por você, a mesma no iPad e na web |
+| 🔄 **Sincronização entre aparelhos** | Dados criptografados (AES-GCM 256), com código da conta e QR code |
+| 🔒 **Senha e Face ID / Touch ID** | Bloqueio com senha numérica e biometria, como os outros apps do iPad |
+| 📅 **Google Agenda** | Contas a pagar, receitas e metas numa agenda própria, com alertas |
+| 📴 **Funciona offline** | PWA instalável: abre sem internet e mostra a última cotação guardada |
+
+## Telas
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/images/readme/investimentos.jpg" alt="Investimentos"><br><b>Investimentos</b>: aplicado, resultado, bruto, imposto (IR + IOF) e líquido, com o logo do banco</td>
+    <td width="50%"><img src="assets/images/readme/acoes.jpg" alt="Ações"><br><b>Ações</b>: carteira com cotação automática, variação, rentabilidade e resultado</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/images/readme/relatorios.jpg" alt="Relatórios"><br><b>Relatórios</b>: receitas × despesas com média e saldo, e evolução do patrimônio</td>
+  </tr>
+</table>
+
+## Funcionalidades
+
+<details open>
+<summary><b>Dia a dia</b></summary>
+
+- **Bancos**: saldo sempre calculado a partir das entradas e despesas, nunca digitado
+- **Entradas e despesas** por categoria, banco e cartão, com busca, filtros e ordenação
+- **Cartões de crédito**: limite usado e disponível calculado pela fatura
+- **Contas a pagar** com status automático (pendente, pago ou atrasado) e **alertas** no sino
+- **Metas** com barra de progresso, prazo e valor que falta
+
+</details>
+
+<details open>
+<summary><b>Investimentos e bolsa</b></summary>
+
+- **Renda fixa, Tesouro, fundos, caixinhas e cripto**: aplicado, resultado, IR regressivo, IOF, líquido, dias até o vencimento e rentabilidade anualizada
+- **Importação do extrato do Nubank (PDF)**: atualiza os valores e remove o que não está mais no extrato. Nas caixinhas, o extrato não traz o valor aplicado, então o rendimento é estimado pelo IR
+- **Ações, FIIs, ETFs e BDRs** com cotação automática (brapi.dev, Yahoo e Stooq) e logo de cada empresa
+- **Guia Bolsa**: índices, dólar, ouro, criptomoedas, gráfico de velas ou linha e notícias do dia
+- **Relatórios** por período (3, 6 ou 12 meses), com médias e evolução patrimonial
+
+</details>
+
+<details open>
+<summary><b>Dados, segurança e integrações</b></summary>
+
+- **Backup** em arquivo `.json` ou direto no **Google Drive**, sempre substituindo o arquivo anterior
+- **Sincronização** entre aparelhos por um Gist privado do GitHub, com os dados criptografados
+- **Senha numérica** e **Face ID / Touch ID** (WebAuthn) para abrir o app
+- **Google Agenda**: eventos de contas, receitas e metas
+- **Perfil** com avatar (foto, personagem ou emoji)
+
+</details>
 
 ## Como usar
 
-Basta abrir o arquivo `index.html` no navegador (duplo clique, ou
-"Abrir com" → seu navegador). Não precisa instalar nada, não precisa de
-internet, não precisa de servidor.
+| Onde | Como |
+|---|---|
+| 🌐 **Navegador** | Abra **https://mmendeswse.github.io/minhas-financas/** |
+| 📱 **iPad / iPhone** | No Safari: Compartilhar → *Adicionar à Tela de Início* ([passo a passo](INSTALAR-NO-IPAD.md)) |
+| 💻 **Windows** | Programa em Electron na pasta `desktop/` ([passo a passo](INSTALAR-NO-COMPUTADOR.md)) |
+| 📂 **Local** | Abra o `index.html` no navegador; não precisa instalar nada |
 
-Na primeira vez que você abrir, o sistema carrega alguns dados de
-demonstração (bancos, ações, despesas fictícias) só para você ver o
-programa funcionando. Vá em **Configurações → Dados de demonstração**
-para apagá-los e começar do zero com os seus dados reais.
+Na primeira vez, o app abre com **dados de demonstração**. Para começar com os
+seus dados, use **Apagar exemplo e começar do zero** no aviso do Dashboard ou
+**Configurações → Dados de demonstração**.
 
-## Onde ficam os seus dados
+## Seus dados e privacidade
 
-Tudo é salvo no armazenamento local do seu próprio navegador
-(`localStorage`). Nada é enviado para nenhum servidor — o sistema nem tem
-um servidor. Isso também quer dizer que:
-
-- Os dados ficam ligados àquele navegador específico, naquele computador.
-  Se você abrir em outro navegador ou computador, vai ver os dados de
-  demonstração de novo.
-- Limpar o cache/dados de navegação do navegador apaga os seus dados.
-- Para levar seus dados para outro lugar (ou simplesmente ter uma cópia
-  de segurança), use **Configurações → Exportar backup**. Isso baixa um
-  arquivo `.json` que pode ser importado depois em qualquer navegador,
-  em **Configurações → Importar backup**.
-
-## O que o sistema faz
-
-- Cadastro de bancos, com saldo sempre calculado (nunca digitado)
-- Entradas e despesas por categoria, banco e cartão
-- Cartões de crédito com limite usado/disponível calculado pela fatura
-- Contas a pagar com status automático (pendente/pago/atrasado)
-- Histórico completo com busca, filtros e ordenação
-- Investimentos (renda fixa, tesouro, fundos, cripto)
-- Carteira de ações, FIIs e ETFs, com cotações buscadas da internet
-  (e preço manual quando não há conexão)
-- Guia Bolsa com índices, dólar, criptomoedas e notícias do mercado
-- Metas financeiras com barra de progresso
-- Relatórios por período com gráficos
-- Importação de investimentos a partir do extrato/relatório em PDF
-- Backup e restauração completos via arquivo `.json`
-- Sincronização opcional entre aparelhos: conta com código (texto e QR
-  code), dados criptografados num Gist privado do GitHub
-- Google Agenda (Configurações): contas a pagar, receitas previstas e prazos
-  das metas numa agenda própria na sua conta Google, com alertas mesmo com o
-  sistema fechado (mesmo sistema do Meu Controle; só na versão do site)
-- Perfil com avatar (foto, personagens de anime ou emoji), como no Meu Controle
-- Senha numérica e Face ID / Touch ID para abrir o app
-
-## Cuidados
-
-- **Cotações dependem da internet.** Sem conexão, o app mostra o último
-  preço guardado, com a data em que foi atualizado.
-- **Sincronização usa o seu GitHub — basta a chave, sem repositório.** Em
-  Configurações → Sincronização, "Criar conta" pede uma chave do GitHub
-  (token *classic* só com a permissão **gist**). O sistema cria sozinho um
-  Gist privado com os dados **criptografados** (AES-GCM 256) e gera o
-  **código da conta** (texto e QR code). Nos outros aparelhos: "Entrar com
-  código" (ou ler o QR code com a câmera). O código funciona como uma
-  senha: quem tem o código vê e altera os dados.
-  - Alterações feitas em dois aparelhos são juntadas registro a registro.
-  - "Aparelhos conectados": renomear, remover (com opção de apagar os dados
-    do aparelho removido) e desconectar. "Trocar código" cria um Gist e uma
-    chave novos e apaga o antigo — use se um aparelho for perdido.
-  - A chave nova do GitHub (antes de vencer) vai sozinha para os outros
-    aparelhos. O token fica só no aparelho, fora do backup.
-  - Quem usava a sincronização antiga (sem código): o primeiro aparelho
-    atualizado transforma o cofre na conta criptografada; nos outros, é
-    preciso entrar com o código.
-- **A senha impede o acesso casual, não criptografa os dados.** Quem abrir
-  as ferramentas do navegador ainda consegue ver o que está guardado.
-  Nunca digite senhas de banco ou de cartão no sistema; ele nunca pede isso.
+- Tudo fica no armazenamento do próprio navegador (`localStorage`). O app não
+  tem servidor.
+- A internet só é usada para buscar cotações e notícias e, se você ativar, para
+  o Google Drive, o Google Agenda e a sincronização.
+- Limpar os dados do navegador apaga os seus dados. **Faça backup**
+  (Configurações → Exportar ou Google Drive).
+- **Sincronização:** os dados vão criptografados para um Gist privado do seu
+  GitHub. O código da conta funciona como senha: quem tem o código vê e altera
+  os dados. Se perder um aparelho, use **Trocar código**.
+- **A senha do app impede o acesso casual, mas não criptografa os dados
+  guardados no aparelho.** O app nunca pede senha de banco ou de cartão.
 
 ## Estrutura do projeto
 
 ```
 financas/
-├── index.html              # estrutura da página (sidebar, topbar, modal)
-├── sw.js                   # service worker (abre sem internet no iPad)
-├── css/
-│   └── style.css           # tema visual (escuro, estilo terminal financeiro)
+├── index.html              # estrutura da página
+├── sw.js                   # service worker (cache e uso offline)
+├── manifest.webmanifest    # instalação como app (PWA)
+├── css/style.css           # tema escuro, estilo terminal financeiro
 ├── js/
-│   ├── bloqueio.js         # senha numérica e Face ID / Touch ID
-│   ├── armazenamento.js    # salvar/carregar/exportar/importar dados
-│   ├── financeiro.js       # cálculos de bancos, entradas, despesas, cartões
-│   ├── investimentos.js    # cálculos de investimentos, ações e patrimônio
-│   ├── graficos.js         # todos os gráficos
-│   ├── extrato.js          # leitura do extrato de investimentos em PDF
-│   ├── relatorio.js        # leitura do relatório em PDF
-│   ├── cotacoes.js         # cotações, indicadores e notícias (internet)
-│   ├── sincronizacao.js    # conta de sincronização (Gist criptografado, código e QR code)
-│   ├── avatar.js           # perfil e tela "Editar avatar"
-│   ├── agenda.js           # integração com o Google Agenda
+│   ├── app.js              # interface: navegação, telas, modais e eventos
+│   ├── armazenamento.js    # salvar, carregar, exportar e importar dados
+│   ├── financeiro.js       # bancos, entradas, despesas e cartões
+│   ├── investimentos.js    # investimentos, ações, IR/IOF e patrimônio
+│   ├── graficos.js         # gráficos (Chart.js) e seus plugins
+│   ├── cotacoes.js         # cotações, indicadores e notícias
+│   ├── extrato.js          # leitura do extrato do Nubank em PDF
+│   ├── relatorio.js        # leitura do relatório de mercado em PDF
+│   ├── drive.js            # backup no Google Drive
+│   ├── agenda.js           # Google Agenda
+│   ├── sincronizacao.js    # sincronização criptografada (Gist, código e QR)
+│   ├── bloqueio.js         # senha e Face ID / Touch ID
+│   ├── avatar.js           # perfil e avatar
 │   ├── emojis.js           # emojis das categorias
-│   ├── app.js              # interface: navegação, telas, modais, eventos
-│   └── vendor/             # bibliotecas de terceiros incluídas offline
-│       ├── chart.umd.min.js
-│       ├── qrcode.js       # gera o QR code do código da conta
-│       ├── jsQR.js         # lê o QR code pela câmera
-│       ├── pdf.min.js
-│       └── pdf.worker.min.js
-├── assets/icons/           # ícones do app e dos bancos
-└── assets/dados/personagens.json  # galeria de personagens do avatar (mesma do Meu Controle)
-
-desktop/                    # programa para Windows (Electron) — veja INSTALAR-NO-COMPUTADOR.md
+│   └── vendor/             # Chart.js, PDF.js, QR code (incluídos para uso offline)
+├── assets/                 # ícones, logos dos bancos e imagens
+└── desktop/                # programa para Windows (Electron)
 ```
 
-Cada arquivo JavaScript tem uma responsabilidade única: `armazenamento.js`
-não sabe nada sobre a tela, `financeiro.js` e `investimentos.js` só fazem
-contas a partir dos dados, `graficos.js` só desenha gráficos, e `app.js` é
-o único arquivo que toca no HTML.
+`app.js` é o único arquivo que mexe no HTML. Os demais só fazem cálculos ou
+acessam dados.
 
-## Próximos passos possíveis
+## Desenvolvimento
 
-Integração com Open Finance, importação automática de extratos bancários e
-análises mais inteligentes são o caminho natural de evolução do projeto.
+Não há etapa de build. Basta servir a pasta:
+
+```bash
+python3 -m http.server 8765
+```
+
+e abrir `http://localhost:8765`. A cada versão nova, o número em `js/app.js`,
+`index.html` e `sw.js` e o nome do cache em `sw.js` mudam juntos, para o iPad
+baixar os arquivos novos.
