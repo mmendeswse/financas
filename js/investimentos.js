@@ -72,7 +72,9 @@
   function diasCorridos(inv) {
     if (!inv || !inv.dataAplicacao) return 0;
     var ini = new Date(inv.dataAplicacao + "T00:00:00");
-    var fim = new Date();
+    // meia-noite de hoje: sem isso, depois do meio-dia o arredondamento somava
+    // um dia e a alíquota do IR mudava de faixa um dia antes (ex.: 180 → 181)
+    var fim = new Date(); fim.setHours(0, 0, 0, 0);
     return Math.max(0, Math.round((fim - ini) / 86400000));
   }
 

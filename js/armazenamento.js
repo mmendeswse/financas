@@ -262,6 +262,10 @@
       return migrar(JSON.parse(bruto));
     } catch (e) {
       console.error("Dados corrompidos, recomeçando com exemplo.", e);
+      // guarda o conteúdo original antes de pôr o exemplo por cima: sem isso,
+      // um JSON estragado apagava de vez os dados reais (no navegador não há
+      // a cópia anterior que o programa do computador mantém)
+      if (!BD) { try { localStorage.setItem(CHAVE + ":corrompido", bruto); } catch (e2) {} }
       var reset = dadosDemo();
       salvarDados(reset, true);
       return reset;
