@@ -23,7 +23,7 @@
   // Categorias fixas usadas nos formulários (conforme especificação)
   // a cada atualização, suba este número junto com o ?v= do index.html e do sw.js:
   // é a mudança dele que faz o iPad baixar a versão nova
-  const VERSAO_APP = "3.6.609";
+  const VERSAO_APP = "3.6.610";
   // nome do programa (título, logotipo e rodapé): o nome do perfil (avatar no
   // topo › Editar avatar). Sem nome no perfil, vale o nome escolhido antes neste
   // aparelho (a antiga lista em Configurações › Senha Acesso) ou "Muller Mendes".
@@ -1662,7 +1662,9 @@
       const alvo = e.target.closest('[data-acao="ir-dolar"]');
       if (alvo) { e.preventDefault(); navegarPara("detalhe-dolar"); return; }
       const acao = e.target.closest('#tickerTape [data-acao="ir-acao"]');
-      if (acao) { e.preventDefault(); navegarPara("detalhe-acao", acao.dataset.id); }
+      if (acao) { e.preventDefault(); navegarPara("detalhe-acao", acao.dataset.id); return; }
+      const mesLA = e.target.closest('#linhaAno [data-mes]');
+      if (mesLA) { e.preventDefault(); explicarMes({ mes: mesLA.dataset.mes }); }
     });
     ligarDelegacaoConteudo();
     ligarPuxarParaAtualizar();
@@ -1850,6 +1852,7 @@
     }
     atualizarBadgeNotificacoes();
     atualizarTicker();
+    renderLinhaAno(true);
     atualizarSidebarMeta();
     atualizarRodape();
     renderDolar();
@@ -3069,6 +3072,56 @@
   }
   const VEL_TICKER_EM = 2.3;
 
+  // Linha do tempo do ano, logo abaixo da faixa de cotações: os 12 meses na
+  // horizontal. Os que já passaram ficam cheios, o mês atual vai enchendo dia
+  // a dia e os próximos ficam apagados. Tudo sai da data de hoje, então em
+  // 1º de janeiro a linha recomeça sozinha com o ano novo. Embaixo de cada
+  // mês, a sobra (receitas − despesas pagas), igual à guia Relatórios.
+  let diaLinhaAno = "";
+  function renderLinhaAno(forcar) {
+    const el = document.getElementById("linhaAno");
+    if (!el) return;
+    const agora = new Date(), hoje = isoLocal(agora);
+    if (!forcar && hoje === diaLinhaAno) return;
+    diaLinhaAno = hoje;
+    const ano = agora.getFullYear(), mesAt = agora.getMonth(), dia = agora.getDate();
+    const diasMes = new Date(ano, mesAt + 1, 0).getDate();
+    const diasAno = Math.round((new Date(ano + 1, 0, 1) - new Date(ano, 0, 1)) / 86400000);
+    const diaDoAno = Math.round((new Date(ano, mesAt, dia) - new Date(ano, 0, 1)) / 86400000) + 1;
+    const pctAno = (diaDoAno / diasAno) * 100;
+    const serie = serieMensalPeriodo(DADOS, `${ano}-01-01`, `${ano}-12-31`);
+    const curto = (v) => {   // "+1,2 mil", "−850"
+      const n = Math.round(Number(v) || 0), a = Math.abs(n);
+      const txt = a >= 1e6 ? (a / 1e6).toFixed(1).replace(".", ",") + " mi" : a >= 1000 ? (a / 1000).toFixed(1).replace(".", ",") + " mil" : String(a);
+      return (n > 0 ? "+" : n < 0 ? "−" : "") + txt.replace(",0 ", " ");
+    };
+    let sobraAno = 0;
+    const meses = serie.map((s, i) => {
+      const fase = i < mesAt ? "passado" : i === mesAt ? "atual" : "futuro";
+      const nome = new Date(ano, i, 1).toLocaleDateString("pt-BR", { month: "long" });
+      const rot = s.rotulo.charAt(0).toUpperCase() + s.rotulo.slice(1);
+      if (fase === "futuro") {
+        return `<div class="la-mes futuro" title="${nome} de ${ano}"><span class="la-rot">${rot}</span><span class="la-barra"></span><span class="la-val">—</span></div>`;
+      }
+      const sobra = s.entradas - s.despesas;
+      sobraAno += sobra;
+      const pct = fase === "atual" ? (dia / diasMes) * 100 : 100;
+      const dica = `${nome} de ${ano}${fase === "atual" ? ` · dia ${dia} de ${diasMes}` : ""}\nReceitas: ${brl(s.entradas)}\nDespesas: ${brl(s.despesas)}\nSobra: ${brlSinal(sobra)}`;
+      return `<button type="button" class="la-mes ${fase}" data-mes="${s.mes}" title="${esc(dica)}"${fase === "atual" ? ' aria-current="date"' : ""}>
+        <span class="la-rot">${rot}${fase === "atual" ? `<small>${dia}/${diasMes}</small>` : ""}</span>
+        <span class="la-barra"><i style="width:${pct.toFixed(1)}%"></i></span>
+        <span class="la-val ${corSinal(sobra)}">${sobra ? curto(sobra) : "0"}</span>
+      </button>`;
+    }).join("");
+    el.innerHTML = `<div class="la-cab">
+        <b class="la-ano">${ano}</b>
+        <span class="la-prog"><i style="width:${pctAno.toFixed(1)}%"></i></span>
+        <span class="la-info">${Math.floor(pctAno)}% do ano · dia ${diaDoAno} de ${diasAno}</span>
+        <span class="la-sobra">Sobra no ano <b class="${corSinal(sobraAno)}">${brlSinal(sobraAno)}</b></span>
+      </div>
+      <div class="la-meses">${meses}</div>`;
+  }
+
   // =========================================================================
   // COTAÇÕES AUTOMÁTICAS (dólar + ações) — opcional, cai no manual se falhar
   // =========================================================================
@@ -3294,6 +3347,7 @@
         mesVisto = mesAgora;
         renderRota();
       }
+      renderLinhaAno();   // só redesenha quando o dia muda
       if (rel) rel.textContent = agora.toLocaleTimeString("pt-BR");
       const termRel = document.getElementById("termRelogio");
       if (termRel) termRel.textContent = agora.toLocaleTimeString("pt-BR");
