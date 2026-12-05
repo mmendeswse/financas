@@ -23,7 +23,7 @@
   // Categorias fixas usadas nos formulários (conforme especificação)
   // a cada atualização, suba este número junto com o ?v= do index.html e do sw.js:
   // é a mudança dele que faz o iPad baixar a versão nova
-  const VERSAO_APP = "3.6.614";
+  const VERSAO_APP = "3.6.615";
   // nome do programa (título, logotipo e rodapé): o nome do perfil (avatar no
   // topo › Editar avatar). Sem nome no perfil, vale o nome escolhido antes neste
   // aparelho (a antiga lista em Configurações › Senha Acesso) ou "Muller Mendes".
@@ -3090,16 +3090,12 @@
     diaLinhaAno = hoje;
     const ano = agora.getFullYear(), mesAt = agora.getMonth(), dia = agora.getDate();
     const diasMes = new Date(ano, mesAt + 1, 0).getDate();
-    const diasAno = Math.round((new Date(ano + 1, 0, 1) - new Date(ano, 0, 1)) / 86400000);
-    const diaDoAno = Math.round((new Date(ano, mesAt, dia) - new Date(ano, 0, 1)) / 86400000) + 1;
-    const pctAno = (diaDoAno / diasAno) * 100;
     const serie = serieMensalPeriodo(DADOS, `${ano}-01-01`, `${ano}-12-31`);
     const curto = (v) => {   // "+1,2 mil", "−850"
       const n = Math.round(Number(v) || 0), a = Math.abs(n);
       const txt = a >= 1e6 ? (a / 1e6).toFixed(1).replace(".", ",") + " mi" : a >= 1000 ? (a / 1000).toFixed(1).replace(".", ",") + " mil" : String(a);
       return (n > 0 ? "+" : n < 0 ? "−" : "") + txt.replace(",0 ", " ");
     };
-    let sobraAno = 0;
     const meses = serie.map((s, i) => {
       const fase = i < mesAt ? "passado" : i === mesAt ? "atual" : "futuro";
       const nome = new Date(ano, i, 1).toLocaleDateString("pt-BR", { month: "long" });
@@ -3108,7 +3104,6 @@
         return `<div class="la-mes futuro" title="${nome} de ${ano}"><span class="la-rot">${rot}</span><span class="la-barra"></span><span class="la-val">—</span></div>`;
       }
       const sobra = s.entradas - s.despesas;
-      sobraAno += sobra;
       const pct = fase === "atual" ? (dia / diasMes) * 100 : 100;
       const dica = `${nome} de ${ano}${fase === "atual" ? ` · dia ${dia} de ${diasMes}` : ""}\nReceitas: ${brl(s.entradas)}\nDespesas: ${brl(s.despesas)}\nSobra: ${brlSinal(sobra)}`;
       // mês finalizado: nome completo e a barra na cor do saldo (verde sobrou,
@@ -3123,13 +3118,7 @@
         <span class="la-val ${corSinal(sobra)}">${sobra ? curto(sobra) : "0"}</span>
       </button>`;
     }).join("");
-    el.innerHTML = `<div class="la-cab">
-        <b class="la-ano">${ano}</b>
-        <span class="la-prog"><i style="width:${pctAno.toFixed(1)}%"></i></span>
-        <span class="la-info">${Math.floor(pctAno)}% do ano · dia ${diaDoAno} de ${diasAno}</span>
-        <span class="la-sobra">Sobra no ano <b class="${corSinal(sobraAno)}">${brlSinal(sobraAno)}</b></span>
-      </div>
-      <div class="la-meses">${meses}</div>`;
+    el.innerHTML = `<div class="la-meses">${meses}</div>`;
   }
 
   // =========================================================================
