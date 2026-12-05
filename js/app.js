@@ -23,7 +23,7 @@
   // Categorias fixas usadas nos formulários (conforme especificação)
   // a cada atualização, suba este número junto com o ?v= do index.html e do sw.js:
   // é a mudança dele que faz o iPad baixar a versão nova
-  const VERSAO_APP = "3.6.611";
+  const VERSAO_APP = "3.6.612";
   // nome do programa (título, logotipo e rodapé): o nome do perfil (avatar no
   // topo › Editar avatar). Sem nome no perfil, vale o nome escolhido antes neste
   // aparelho (a antiga lista em Configurações › Senha Acesso) ou "Muller Mendes".
@@ -3081,6 +3081,10 @@
   function renderLinhaAno(forcar) {
     const el = document.getElementById("linhaAno");
     if (!el) return;
+    // só aparece na guia Dashboard
+    const naGuia = ROTA.secao === "dashboard";
+    el.style.display = naGuia ? "" : "none";
+    if (!naGuia) { diaLinhaAno = ""; return; }
     const agora = new Date(), hoje = isoLocal(agora);
     if (!forcar && hoje === diaLinhaAno) return;
     diaLinhaAno = hoje;
