@@ -80,7 +80,10 @@
         if (!(max > 0)) max = Math.max(abr, fch);
         if (!(min > 0)) min = Math.min(abr, fch);
         abr = Math.min(Math.max(abr, min), max);
-        return { data: new Date(Number(d.timestamp) * 1000).toISOString().slice(0, 10), preco: fch,
+        // data no fuso do aparelho (toISOString usa UTC: depois das 21h viraria o dia seguinte)
+        var dt = new Date(Number(d.timestamp) * 1000);
+        var dia = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        return { data: dia, preco: fch,
                  abertura: abr, maxima: Math.max(max, fch, abr), minima: Math.min(min, fch, abr) };
       }).filter(function (p) { return p.preco > 0; }).reverse();
     }), 10000);

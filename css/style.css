@@ -3481,3 +3481,49 @@ select.sel-banco-nativo { display: none !important; }
 .logo-acao:has(img) b { visibility: hidden; }
 /* nenhum link ou texto clicável sublinhado (no iPad o sublinhado do toque ficava preso) */
 a, a:hover, a:focus, button, button:hover, button:focus, .link-acao, .av-link, .ag-link, .av-credito a, .popover-noticias a, .sy-erro a, .campo a { text-decoration: none !important; }
+
+/* =======================================================================
+   LINHA DO TEMPO DO ANO (abaixo da faixa de cotações)
+   meses que passaram cheios, o atual enchendo dia a dia, os próximos apagados
+   ======================================================================= */
+.linha-ano { flex: none; background: var(--painel); border-bottom: 1px solid var(--linha); padding: clamp(8px, 0.7vw, 12px) clamp(16px, 1.6vw, 28px) clamp(9px, 0.8vw, 13px); }
+.la-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: clamp(11px, 0.78vw, 13px); color: var(--dim); white-space: nowrap; }
+.la-ano { color: var(--cy); font-size: clamp(13px, 0.95vw, 16px); font-weight: 800; font-variant-numeric: tabular-nums; }
+.la-prog { flex: 1; max-width: 220px; height: 4px; border-radius: 4px; background: var(--linha-2); overflow: hidden; }
+.la-prog i { display: block; height: 100%; background: linear-gradient(90deg, rgba(0,229,255,.45), var(--cy)); border-radius: inherit; }
+.la-info { font-variant-numeric: tabular-nums; }
+.la-sobra { margin-left: auto; }
+.la-sobra b { font-variant-numeric: tabular-nums; margin-left: 4px; }
+.la-meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.la-mes { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 4px 3px; border: 0; border-radius: var(--raio-sm); background: none; color: var(--dim); font: inherit; text-align: center; }
+button.la-mes { cursor: pointer; }
+button.la-mes:hover { background: var(--painel-2); }
+button.la-mes:focus-visible { outline: 2px solid var(--cy); outline-offset: 1px; }
+.la-rot { display: flex; justify-content: center; align-items: baseline; gap: 4px; font-size: clamp(11px, 0.8vw, 13px); font-weight: 600; overflow: hidden; }
+.la-rot small { font-size: .82em; font-weight: 600; color: var(--dim); font-variant-numeric: tabular-nums; }
+.la-barra { position: relative; display: block; height: 6px; border-radius: 6px; background: var(--linha-2); }
+.la-barra i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; }
+.la-val { font-size: clamp(10.5px, 0.74vw, 12.5px); font-weight: 600; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* meses que já passaram */
+.la-mes.passado .la-rot { color: var(--texto); }
+.la-mes.passado .la-barra i { background: rgba(0,229,255,.55); }
+/* mês atual: em destaque, com o ponto de "hoje" na ponta da barra */
+.la-mes.atual { background: rgba(0,229,255,.08); box-shadow: inset 0 0 0 1px rgba(0,229,255,.35); }
+.la-mes.atual .la-rot { color: var(--cy); font-weight: 800; }
+.la-mes.atual .la-barra i { background: linear-gradient(90deg, rgba(0,229,255,.55), var(--cy)); box-shadow: 0 0 8px rgba(0,229,255,.55); min-width: 6px; }
+.la-mes.atual .la-barra i::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--creme); box-shadow: 0 0 0 3px rgba(0,229,255,.35), 0 0 10px var(--cy); animation: la-pulso 2s ease-in-out infinite; }
+@keyframes la-pulso { 50% { box-shadow: 0 0 0 5px rgba(0,229,255,.12), 0 0 14px var(--cy); } }
+/* meses que ainda vão chegar */
+.la-mes.futuro { opacity: .45; }
+.la-mes.futuro .la-barra { background: transparent; border: 1px dashed var(--linha-2); }
+@media (prefers-reduced-motion: reduce) { .la-mes.atual .la-barra i::after { animation: none; } }
+/* tablet estreito / celular: só o essencial (sem a sobra embaixo de cada mês) */
+@media (max-width: 760px) {
+  .la-info { display: none; }
+  .la-prog { max-width: none; }
+  .la-meses { gap: 2px; }
+  .la-mes { padding: 3px 1px; gap: 4px; }
+  .la-val, .la-rot small { display: none; }
+  .la-rot { font-size: 10.5px; }
+  .la-barra { height: 5px; }
+}
