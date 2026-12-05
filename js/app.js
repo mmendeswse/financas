@@ -23,7 +23,7 @@
   // Categorias fixas usadas nos formulários (conforme especificação)
   // a cada atualização, suba este número junto com o ?v= do index.html e do sw.js:
   // é a mudança dele que faz o iPad baixar a versão nova
-  const VERSAO_APP = "3.6.612";
+  const VERSAO_APP = "3.6.613";
   // nome do programa (título, logotipo e rodapé): o nome do perfil (avatar no
   // topo › Editar avatar). Sem nome no perfil, vale o nome escolhido antes neste
   // aparelho (a antiga lista em Configurações › Senha Acesso) ou "Muller Mendes".
@@ -3112,7 +3112,7 @@
       const pct = fase === "atual" ? (dia / diasMes) * 100 : 100;
       const dica = `${nome} de ${ano}${fase === "atual" ? ` · dia ${dia} de ${diasMes}` : ""}\nReceitas: ${brl(s.entradas)}\nDespesas: ${brl(s.despesas)}\nSobra: ${brlSinal(sobra)}`;
       return `<button type="button" class="la-mes ${fase}" data-mes="${s.mes}" title="${esc(dica)}"${fase === "atual" ? ' aria-current="date"' : ""}>
-        <span class="la-rot">${rot}${fase === "atual" ? `<small>${dia}/${diasMes}</small>` : ""}</span>
+        <span class="la-rot"><span class="la-nome">${rot}</span>${fase === "atual" ? `<small>${agora.toLocaleDateString("pt-BR")}</small>` : ""}</span>
         <span class="la-barra"><i style="width:${pct.toFixed(1)}%"></i></span>
         <span class="la-val ${corSinal(sobra)}">${sobra ? curto(sobra) : "0"}</span>
       </button>`;

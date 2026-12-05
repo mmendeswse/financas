@@ -3518,6 +3518,9 @@ button.la-mes:focus-visible { outline: 2px solid var(--cy); outline-offset: 1px;
 .la-mes.futuro { opacity: .45; }
 .la-mes.futuro .la-barra { background: transparent; border: 1px dashed var(--linha-2); }
 @media (prefers-reduced-motion: reduce) { .la-mes.atual .la-barra i::after { animation: none; } }
+/* telas médias: no mês atual, a data completa (dd/mm/aaaa) no lugar do nome do mês */
+@media (min-width: 761px) and (max-width: 1240px) { .la-mes.atual .la-nome { display: none; } .la-mes.atual .la-rot small { font-size: 1em; color: var(--cy); font-weight: 800; } }
+@media (min-width: 761px) and (max-width: 980px) { .la-mes.atual { padding-left: 1px; padding-right: 1px; } .la-mes.atual .la-rot small { font-size: 10px; letter-spacing: -0.02em; } }
 /* mesmas margens do conteúdo em telas até 980px */
 @media (max-width: 980px) { .linha-ano { width: calc(100% - 28px); margin-top: 16px; } }
 /* tablet estreito / celular: só o essencial (sem a sobra embaixo de cada mês) */
