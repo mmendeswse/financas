@@ -23,7 +23,7 @@
   // Categorias fixas usadas nos formulários (conforme especificação)
   // a cada atualização, suba este número junto com o ?v= do index.html e do sw.js:
   // é a mudança dele que faz o iPad baixar a versão nova
-  const VERSAO_APP = "3.6.612";
+  const VERSAO_APP = "3.6.614";
   // nome do programa (título, logotipo e rodapé): o nome do perfil (avatar no
   // topo › Editar avatar). Sem nome no perfil, vale o nome escolhido antes neste
   // aparelho (a antiga lista em Configurações › Senha Acesso) ou "Muller Mendes".
@@ -3111,8 +3111,14 @@
       sobraAno += sobra;
       const pct = fase === "atual" ? (dia / diasMes) * 100 : 100;
       const dica = `${nome} de ${ano}${fase === "atual" ? ` · dia ${dia} de ${diasMes}` : ""}\nReceitas: ${brl(s.entradas)}\nDespesas: ${brl(s.despesas)}\nSobra: ${brlSinal(sobra)}`;
-      return `<button type="button" class="la-mes ${fase}" data-mes="${s.mes}" title="${esc(dica)}"${fase === "atual" ? ' aria-current="date"' : ""}>
-        <span class="la-rot">${rot}${fase === "atual" ? `<small>${dia}/${diasMes}</small>` : ""}</span>
+      // mês finalizado: nome completo e a barra na cor do saldo (verde sobrou,
+      // vermelho faltou, cinza zerado), mais escura que a do mês em andamento
+      const saldo = fase === "passado" ? ` saldo-${Math.round(sobra * 100) > 0 ? "pos" : Math.round(sobra * 100) < 0 ? "neg" : "zero"}` : "";
+      const nomeRot = fase === "passado"
+        ? `<span class="la-longo">${nome.charAt(0).toUpperCase() + nome.slice(1)}</span><span class="la-curto">${rot}</span>`
+        : rot;
+      return `<button type="button" class="la-mes ${fase}${saldo}" data-mes="${s.mes}" title="${esc(dica)}"${fase === "atual" ? ' aria-current="date"' : ""}>
+        <span class="la-rot"><span class="la-nome">${nomeRot}</span>${fase === "atual" ? `<small>${agora.toLocaleDateString("pt-BR")}</small>` : ""}</span>
         <span class="la-barra"><i style="width:${pct.toFixed(1)}%"></i></span>
         <span class="la-val ${corSinal(sobra)}">${sobra ? curto(sobra) : "0"}</span>
       </button>`;
