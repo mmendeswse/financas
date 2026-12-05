@@ -8,7 +8,7 @@
 
 Sem servidor e sem cadastro. Os dados ficam no seu aparelho.
 
-![versão](https://img.shields.io/badge/versão-3.6.610-22d3ee?style=flat-square)
+![versão](https://img.shields.io/badge/versão-3.6.612-22d3ee?style=flat-square)
 ![PWA](https://img.shields.io/badge/PWA-iPad%20%C2%B7%20iPhone%20%C2%B7%20web-34d399?style=flat-square)
 ![Windows](https://img.shields.io/badge/Windows-Electron-60a5fa?style=flat-square)
 ![JavaScript puro](https://img.shields.io/badge/JavaScript-puro-f7df1e?style=flat-square&logo=javascript&logoColor=black)

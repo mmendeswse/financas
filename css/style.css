@@ -3486,7 +3486,8 @@ a, a:hover, a:focus, button, button:hover, button:focus, .link-acao, .av-link, .
    LINHA DO TEMPO DO ANO (abaixo da faixa de cotações)
    meses que passaram cheios, o atual enchendo dia a dia, os próximos apagados
    ======================================================================= */
-.linha-ano { flex: none; background: var(--painel); border-bottom: 1px solid var(--linha); padding: clamp(8px, 0.7vw, 12px) clamp(16px, 1.6vw, 28px) clamp(9px, 0.8vw, 13px); }
+/* quadro separado da faixa de cotações, com o visual e as margens dos quadros de baixo */
+.linha-ano { flex: none; box-sizing: border-box; width: calc(100% - 52px); max-width: calc(1700px - 52px); margin: 20px auto 0; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(10px, 0.8vw, 14px) clamp(14px, 1.2vw, 20px) clamp(10px, 0.8vw, 14px); }
 .la-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: clamp(11px, 0.78vw, 13px); color: var(--dim); white-space: nowrap; }
 .la-ano { color: var(--cy); font-size: clamp(13px, 0.95vw, 16px); font-weight: 800; font-variant-numeric: tabular-nums; }
 .la-prog { flex: 1; max-width: 220px; height: 4px; border-radius: 4px; background: var(--linha-2); overflow: hidden; }
@@ -3517,6 +3518,8 @@ button.la-mes:focus-visible { outline: 2px solid var(--cy); outline-offset: 1px;
 .la-mes.futuro { opacity: .45; }
 .la-mes.futuro .la-barra { background: transparent; border: 1px dashed var(--linha-2); }
 @media (prefers-reduced-motion: reduce) { .la-mes.atual .la-barra i::after { animation: none; } }
+/* mesmas margens do conteúdo em telas até 980px */
+@media (max-width: 980px) { .linha-ano { width: calc(100% - 28px); margin-top: 16px; } }
 /* tablet estreito / celular: só o essencial (sem a sobra embaixo de cada mês) */
 @media (max-width: 760px) {
   .la-info { display: none; }
